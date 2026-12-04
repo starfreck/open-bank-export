@@ -13,6 +13,8 @@ const PROFILE_DIR =
   process.env.CDP_PROFILE_DIR || path.join(os.homedir(), ".open-bank-export-browser");
 const CLOSE_TABS = process.argv.includes("--close");
 const CLEAN_SESSION = process.argv.includes("--clean");
+const WIPE_PROFILE = process.argv.includes("--wipe-profile");
+const CLEAN_PROFILE_ONLY = process.argv.includes("--clean-profile");
 
 function makeDownloadDir() {
   if (process.env.EXPORT_DIR) return process.env.EXPORT_DIR;
@@ -95,6 +97,33 @@ async function ensureBrowser() {
   throw new Error("Timed out waiting for CDP at " + CDP_URL);
 }
 
+async function waitCdpDown() {
+  for (let i = 0; i < 25 && (await isCdpUp()); i++) {
+    await new Promise((r) => setTimeout(r, 200));
+  }
+}
+
+async function wipeProfile(activeBrowser, activeCdp) {
+  if (activeCdp) {
+    await activeCdp.send("Browser.close").catch(() => {});
+    await activeBrowser?.close().catch(() => {});
+    await waitCdpDown();
+  } else if (await isCdpUp()) {
+    const { browser: b } = await connectChromium();
+    const sess = await b.newBrowserCDPSession();
+    await sess.send("Browser.close").catch(() => {});
+    await b.close().catch(() => {});
+    await waitCdpDown();
+  }
+  fs.rmSync(PROFILE_DIR, { recursive: true, force: true });
+  console.log("Removed browser profile:", PROFILE_DIR);
+}
+
+if (CLEAN_PROFILE_ONLY) {
+  await wipeProfile();
+  process.exit(0);
+}
+
 const cfgPath = fs.existsSync(path.join(ROOT, "config", "banks.json"))
   ? path.join(ROOT, "config", "banks.json")
   : path.join(ROOT, "config", "banks.example.json");
@@ -127,6 +156,7 @@ if (!banks.length) {
 await ensureBrowser();
 const { browser, context } = await connectChromium();
 
+let cdp = null;
 try {
   for (const b of banks) {
     const re = new RegExp(b.match, "i");
@@ -145,7 +175,7 @@ try {
   fs.mkdirSync(RAW_DIR, { recursive: true });
   console.log(`\nSaving raw JSONs to: ${RAW_DIR}`);
 
-  const cdp = await browser.newBrowserCDPSession();
+  cdp = await browser.newBrowserCDPSession();
   await cdp.send("Browser.setDownloadBehavior", {
     behavior: "allow",
     downloadPath: RAW_DIR,
@@ -352,5 +382,9 @@ try {
     }
   }
 } finally {
-  await browser.close();
+  if (WIPE_PROFILE) {
+    await wipeProfile(browser, cdp);
+  } else {
+    await browser.close();
+  }
 }

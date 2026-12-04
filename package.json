@@ -25,6 +25,7 @@
   },
   "scripts": {
     "start": "node src/start.mjs",
+    "clean": "node src/start.mjs --clean-profile",
     "manulife": "node Institutions/Canada/Manulife/CDP/group-retirement.mjs",
     "check": "node --check src/start.mjs && node --check src/normalize.mjs && node --check src/cdp/connect.mjs && node --check Institutions/Canada/Manulife/CDP/group-retirement.mjs && for f in Institutions/Canada/*/DOM/*.js Institutions/Canada/*/normalize.mjs converters/*.mjs; do node --check \"$f\"; done",
     "test": "node --test tests/*.test.mjs"

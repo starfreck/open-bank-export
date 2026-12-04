@@ -87,8 +87,10 @@ Copy [`config/banks.example.json`](./config/banks.example.json) to `config/banks
 ```sh
 npm start
 # Optional flags:
-# npm start -- --close   # close tabs whose export succeeded (keep failed tabs open)
-# npm start -- --clean   # clear session cookies + close exported tabs (shared machines)
+# npm start -- --close          # close tabs whose export succeeded (keep failed tabs open)
+# npm start -- --clean          # clear session cookies + close exported tabs
+# npm start -- --wipe-profile   # close browser + delete ~/.open-bank-export-browser after run
+# npm run clean                 # delete ~/.open-bank-export-browser anytime
 ```
 
 The launcher opens your Chromium browser over CDP, opens a tab per bank, waits for you to log in (plus 2FA) and press `ENTER`, exports all JSONs silently, and prompts you to optionally convert to one or all target formats:
