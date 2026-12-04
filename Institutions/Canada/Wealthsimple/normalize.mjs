@@ -16,7 +16,10 @@ export function normalize(data) {
     const sign = a.amountSign === "positive" ? 1 : -1;
     const payee = clean(
       a.spendMerchant ||
+        a.aftOriginatorName ||
+        a.counterPartyName ||
         a.billPayCompanyName ||
+        a.billPayPayeeNickname ||
         a.eTransferName ||
         a.title ||
         a.type
@@ -38,9 +41,9 @@ export function normalize(data) {
       symbol: a.assetSymbol || "",
       quantity: a.assetQuantity || "",
       unitPrice: "",
-      fee: 0,
+      fee: num(a.fees),
       status: a.status === "authorized" ? "PENDING" : "POSTED",
-      category: ""
+      category: clean(a.aftTransactionCategory)
     });
   }
   return rows;

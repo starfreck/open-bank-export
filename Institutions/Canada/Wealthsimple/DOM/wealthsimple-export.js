@@ -87,23 +87,42 @@
       edges {
         node {
           accountId
+          aftOriginatorName
+          aftTransactionCategory
+          aftTransactionType
           amount
           amountSign
           assetQuantity
           assetSymbol
+          billPayCompanyName
+          billPayPayeeNickname
           canonicalId
+          chequeNumber
+          counterPartyCurrency
+          counterPartyCurrencyAmount
+          counterPartyName
           currency
           eTransferEmail
           eTransferName
           externalCanonicalId
+          fees
+          fxRate
+          institutionName
           occurredAt
-          spendMerchant
-          billPayCompanyName
           opposingAccountId
+          p2pHandle
+          p2pMessage
+          productNickname
+          redactedExternalAccountNumber
+          reference
+          rewardProgram
+          spendMerchant
           status
           subType
-          title
           subtitle
+          title
+          transferReason
+          transferType
           type
         }
       }
