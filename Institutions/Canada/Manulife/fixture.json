@@ -1,0 +1,15 @@
+{
+  "exportedAt": "2026-01-20T12:00:00.000Z",
+  "transactionSummary": [
+    {
+      "period": "Jan 01, 2026 - Jan 31, 2026",
+      "tables": [
+        [
+          ["January 1, 2026", "", "Opening Balance", "", "1,000.00"],
+          ["January 15, 2026", "", "Contribution", "", "500.00"],
+          ["January 31, 2026", "", "Balance", "", "1,500.00"]
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "exportedAt": "2026-01-20T12:00:00.000Z",
+  "identityId": "identity-demo-0001",
+  "accounts": [
+    { "id": "cash-demo-001", "unifiedAccountType": "CASH", "currency": "CAD" },
+    { "id": "cc-demo-002", "unifiedAccountType": "CREDIT_CARD", "currency": "CAD" }
+  ],
+  "activities": [
+    {
+      "accountId": "cash-demo-001",
+      "amount": "2500.00",
+      "amountSign": "positive",
+      "currency": "CAD",
+      "occurredAt": "2026-01-15T12:00:00Z",
+      "status": "completed",
+      "title": "Sample Employer Payroll",
+      "type": "DEPOSIT",
+      "subType": "AFT"
+    },
+    {
+      "accountId": "cash-demo-001",
+      "amount": "100.00",
+      "amountSign": "negative",
+      "currency": "CAD",
+      "occurredAt": "2026-01-16T12:00:00Z",
+      "status": "cancelled",
+      "title": "Cancelled Transfer",
+      "type": "WITHDRAWAL"
+    },
+    {
+      "accountId": "cc-demo-002",
+      "amount": "14.50",
+      "amountSign": "negative",
+      "currency": "CAD",
+      "occurredAt": "2026-01-17T15:30:00Z",
+      "status": "settled",
+      "spendMerchant": "Acme Coffee",
+      "type": "CREDIT_CARD"
+    }
+  ]
+}

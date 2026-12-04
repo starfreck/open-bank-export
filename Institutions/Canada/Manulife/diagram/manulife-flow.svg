@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="569" viewBox="0 0 1080 569">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
+<marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="36" y="84" width="1008" height="295" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="50" y="104" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#64748b">PRIMARY EXPORT PIPELINE (PLAYWRIGHT CDP OVER CHROMIUM :9222)</text>
+<rect x="36" y="398" width="1008" height="135" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="50" y="418" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#64748b">WHY CDP + FUTURE RECOVERY PLAYBOOK (DOM PORTAL LIMITATIONS)</text>
+<rect x="56" y="120" width="195" height="105" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<rect x="295" y="120" width="225" height="105" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<rect x="565" y="120" width="235" height="105" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<rect x="845" y="120" width="180" height="105" rx="10" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+<rect x="295" y="260" width="225" height="95" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<rect x="565" y="260" width="235" height="95" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<rect x="56" y="430" width="295" height="85" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<rect x="395" y="430" width="300" height="85" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<rect x="740" y="430" width="285" height="85" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2" stroke-dasharray="5,4"/>
+<line x1="251" y1="172.5" x2="295" y2="172.5" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="273" y="164.5" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#475569">SSO</text>
+<line x1="520" y1="172.5" x2="565" y2="172.5" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="542.5" y="164.5" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#475569">DETAILS</text>
+<line x1="682" y1="225" x2="682" y2="260" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="682" y="234.5" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#475569">All periods</text>
+<line x1="800" y1="305" x2="935" y2="225" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="867.5" y="257" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#475569">All rows</text>
+<line x1="407" y1="260" x2="407" y2="225" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-red)"/>
+<line x1="351" y1="472.5" x2="395" y2="472.5" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="373" y="464.5" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#475569">Inspect</text>
+<line x1="695" y1="472.5" x2="740" y2="472.5" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="717.5" y="464.5" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#475569">Adapt</text>
+<text x="36" y="40" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Manulife Group Retirement: 1-Step Playwright CDP Architecture</text>
+<text x="36" y="61" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#475569">Automates cross-domain SSO (id -&gt; portal -&gt; grsmembers), JSP iframes, and multi-period scraping</text>
+<text x="153.5" y="150.14000000000001" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. SSO Auto-Navigation</text>
+<text x="153.5" y="168.08" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">id.manulife.ca -&gt; click Go</text>
+<text x="153.5" y="186.02" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">select-account -&gt; click Go</text>
+<text x="153.5" y="203.96" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">(Connects to Chromium :9222)</text>
+<text x="407.5" y="150.14000000000001" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. portal.manulife.ca API</text>
+<text x="407.5" y="168.08" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">POST user-info, asset-balance,</text>
+<text x="407.5" y="186.02" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">retirement-balance, tx-history</text>
+<text x="407.5" y="203.96" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">Then click DETAILS -&gt; popup</text>
+<text x="682.5" y="150.14000000000001" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">3. grsmembers.manulife.com</text>
+<text x="682.5" y="168.08" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">Resolve live DOM hrefs (no !ut/p/z1)</text>
+<text x="682.5" y="186.02" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">Scrape Account Balance (units)</text>
+<text x="682.5" y="203.96" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">&amp; Contribution Summary iframe</text>
+<text x="935" y="150.14000000000001" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">5. Output &amp; Wealthfolio</text>
+<text x="935" y="168.08" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">manulife-export.json</text>
+<text x="935" y="186.02" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">All monthly contributions</text>
+<text x="935" y="203.96" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">Exact fund units &amp; price</text>
+<text x="407.5" y="285.14000000000004" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Why DOM Alone Wasn't Enough</text>
+<text x="407.5" y="303.08000000000004" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">portal.manulife.ca tx-history only</text>
+<text x="407.5" y="321.02000000000004" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">returns 90d (5 rows) &amp; no units</text>
+<text x="407.5" y="338.96000000000004" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">(GET returns HTML instead of 405)</text>
+<text x="682.5" y="285.14000000000004" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">4. Transaction Summary Loop</text>
+<text x="682.5" y="303.08000000000004" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">Wait for passport/Jsp iframe</text>
+<text x="682.5" y="321.02000000000004" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">Loop select[name='period']</text>
+<text x="682.5" y="338.96000000000004" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">Scrape all monthly tables</text>
+<text x="203.5" y="459.11" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">A. Inspect New Portal Changes</text>
+<text x="203.5" y="477.05" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">Use cdp/connect.mjs to log page.url(),</text>
+<text x="203.5" y="494.99" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">page.frames(), &amp; button selectors</text>
+<text x="545" y="459.11" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">B. Check If API Was Upgraded</text>
+<text x="545" y="477.05" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">If portal.manulife.ca adds full history</text>
+<text x="545" y="494.99" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">+ units API -&gt; simplify to DOM</text>
+<text x="882.5" y="459.11" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">C. Update CDP Selectors</text>
+<text x="882.5" y="477.05" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">Adjust link text / iframe URL regex</text>
+<text x="882.5" y="494.99" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#334155">in CDP/group-retirement.mjs</text>
+</svg>

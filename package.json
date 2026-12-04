@@ -1,0 +1,35 @@
+{
+  "name": "open-bank-export",
+  "version": "1.0.0",
+  "description": "Local browser DOM & Playwright CDP scripts to export clean, structured JSON from banks and brokerages. No aggregators, no PDF/OCR hacks, zero stored credentials.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/starfreck/open-bank-export.git"
+  },
+  "keywords": [
+    "banking",
+    "personal-finance",
+    "export",
+    "playwright",
+    "cdp",
+    "devtools",
+    "wealthfolio",
+    "actual-budget",
+    "firefly-iii",
+    "beancount"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/start.mjs",
+    "manulife": "node Institutions/Canada/Manulife/CDP/group-retirement.mjs",
+    "check": "node --check src/start.mjs && node --check src/normalize.mjs && node --check src/cdp/connect.mjs && node --check Institutions/Canada/Manulife/CDP/group-retirement.mjs && for f in Institutions/Canada/*/DOM/*.js Institutions/Canada/*/normalize.mjs converters/*.mjs; do node --check \"$f\"; done",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.52.0"
+  }
+}

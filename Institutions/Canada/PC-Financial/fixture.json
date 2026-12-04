@@ -1,0 +1,29 @@
+{
+  "exportedAt": "2026-01-20T12:00:00.000Z",
+  "accountId": "demo-card-001",
+  "postedTransactions": [
+    {
+      "transactionTimestamp": "2026-01-10T18:20:00Z",
+      "postedDate": "2026-01-11",
+      "debitCredit": "DEBIT",
+      "signedFinalAmount": 42.15,
+      "merchantName": "Example Grocery",
+      "description": "EXAMPLE GROCERY #101",
+      "type": "PURCHASE",
+      "currencyCode": "CAD",
+      "merchantCategoryGroupLabel": "Groceries"
+    },
+    {
+      "transactionTimestamp": "2026-01-12T05:00:00Z",
+      "postedDate": "2026-01-12",
+      "debitCredit": "CREDIT",
+      "signedFinalAmount": -42.15,
+      "merchantName": "Payment",
+      "description": "Online Bill Payment",
+      "type": "PAYMENT",
+      "currencyCode": "CAD",
+      "merchantCategoryGroupLabel": "Miscellaneous"
+    }
+  ],
+  "authorizedTransactions": { "data": [] }
+}

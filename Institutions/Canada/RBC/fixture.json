@@ -1,0 +1,41 @@
+{
+  "exportedAt": "2026-01-20T12:00:00.000Z",
+  "accounts": {
+    "Demo Deposit (0001)": {
+      "group": "DepositAccount",
+      "productCategory": "DepositAccount",
+      "tx": {
+        "pda": {
+          "transactionList": [
+            {
+              "bookingDate": "2026-01-08",
+              "creditDebitIndicator": "CR",
+              "amount": 1200.0,
+              "currency": "CAD",
+              "description": "Sample Deposit"
+            }
+          ]
+        }
+      }
+    },
+    "Demo Visa (0002)": {
+      "group": "CreditCard",
+      "productCategory": "CreditCard",
+      "tx": {
+        "posted": {
+          "transactionList": [
+            {
+              "bookingDate": "2026-01-09",
+              "creditDebitIndicator": "DB",
+              "amount": 18.75,
+              "currency": "CAD",
+              "merchantName": "Acme Cafe",
+              "description": "ACME CAFE"
+            }
+          ]
+        },
+        "pending": { "transactionList": [] }
+      }
+    }
+  }
+}

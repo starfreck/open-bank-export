@@ -1,0 +1,48 @@
+# open-bank-export
+
+> Local browser DOM and Playwright CDP exporters for extracting structured JSON from financial institutes, normalizing per institution, and converting to Wealthfolio, Sure, Actual Budget, Firefly III, and Beancount.
+
+## Entrypoints
+
+- Launcher: `npm start` (`src/start.mjs`, reads `config/banks.json` or `config/banks.example.json`)
+- Normalizer CLI: `node src/normalize.mjs [--bank <Country>/<Institution>] <input.json>`
+- Converters:
+  - `node converters/wealthfolio.mjs <input.json> [--split <dir>] [--account <filter>] [-o <out.csv>]`
+  - `node converters/sure-am.mjs <input.json> [--split <dir>] [--account <filter>] [-o <out.csv>]`
+  - `node converters/actual-budget.mjs <input.json> [--split <dir>] [--account <filter>] [-o <out.csv>]`
+  - `node converters/firefly-iii.mjs <input.json> [--split <dir>] [--account <filter>] [-o <out.csv>]`
+  - `python3 converters/beancount.py <input.json> [-b <Country>/<Institution>] [-o <out.beancount>]`
+- Validation: `npm run check && npm test`
+
+## Neutral Transaction Schema (`normalize.mjs` output)
+
+```json
+{
+  "date": "YYYY-MM-DD",
+  "account": "string",
+  "accountType": "string",
+  "payee": "string",
+  "description": "string",
+  "amount": -14.50,
+  "currency": "CAD",
+  "activityType": "BUY|SELL|DIVIDEND|DEPOSIT|WITHDRAWAL|TRANSFER_IN|TRANSFER_OUT|INTEREST|FEE|CREDIT",
+  "symbol": "string",
+  "quantity": "number|string",
+  "unitPrice": "number|string",
+  "fee": 0,
+  "status": "POSTED|PENDING",
+  "category": "string"
+}
+```
+
+## Deduplication Warning
+
+`open-bank-export` is stateless and exports full history. Plain CSV and `.beancount` outputs do not carry unique bank transaction IDs, so re-importing full exports can create duplicates. When syncing an existing account via an AI agent or script, read the **raw JSON** directly instead of converted CSVs (raw JSON keeps full merchant, fee, balance, and position metadata for richer entries) and prefer MCP/API read-before-write diffing (e.g. Wealthfolio MCP `search_activities`, Actual `@actual-app/api` `imported_id`, Firefly `external_id`), OFX/QIF `<FITID>`, `beancount-ingest`, or trimming to non-overlapping transactions.
+
+## Docs
+
+- `README.md`: Overview, supported institutions, setup, usage, recovery
+- `AGENTS.md`: AI agent instructions and workflows
+- `CONTRIBUTING.md`: Folder and code conventions
+- `src/cdp/README.md`: Cross-platform Chromium CDP setup
+- `converters/README.md`: Converter CLI options

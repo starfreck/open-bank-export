@@ -1,0 +1,30 @@
+name: Check Scripts & Config
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm run check
+      - run: python3 -m py_compile converters/beancount.py
+      - run: npm test
+      - name: Validate JSON configs & Excalidraw files
+        run: |
+          python3 -c '
+          import glob, json
+          json.load(open("config/banks.example.json"))
+          for f in glob.glob("Institutions/*/*/manifest.json") + glob.glob("Institutions/*/*/fixture.json"):
+              json.load(open(f))
+          for f in glob.glob("docs/*.excalidraw") + glob.glob("Institutions/*/*/diagram/*.excalidraw"):
+              json.load(open(f))
+          print("All JSON & Excalidraw files valid.")
+          '

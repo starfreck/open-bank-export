@@ -1,0 +1,42 @@
+{
+  "exportedAt": "2026-01-20T12:00:00.000Z",
+  "accounts": {
+    "Demo Chequing (0001)": {
+      "type": "Chequing",
+      "productCategory": "DAYTODAY",
+      "pages": [
+        {
+          "data": [
+            {
+              "transactionDate": "2026-01-10",
+              "transactionType": "CREDIT",
+              "transactionAmount": { "amount": 1500.0, "currencyCode": "CAD" },
+              "cleanDescription": "Sample Payroll",
+              "status": "POSTED"
+            }
+          ]
+        }
+      ]
+    },
+    "Demo Visa (0002)": {
+      "type": "CreditCard",
+      "productCategory": "CREDITCARDS",
+      "pages": [
+        {
+          "data": {
+            "settled": [
+              {
+                "transactionDate": "2026-01-12",
+                "transactionType": "DEBIT",
+                "transactionAmount": { "amount": 24.5, "currencyCode": "CAD" },
+                "cleanDescription": "Example Grocery",
+                "status": "SETTLED"
+              }
+            ],
+            "pending": []
+          }
+        }
+      ]
+    }
+  }
+}

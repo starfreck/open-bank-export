@@ -1,0 +1,8 @@
+[
+  { "country": "Canada", "bank": "Scotiabank", "method": "DOM" },
+  { "country": "Canada", "bank": "RBC", "method": "DOM" },
+  { "country": "Canada", "bank": "Wealthsimple", "method": "DOM" },
+  { "country": "Canada", "bank": "PC-Financial", "method": "DOM" },
+  { "country": "Canada", "bank": "Questrade", "method": "DOM" },
+  { "country": "Canada", "bank": "Manulife", "method": "CDP" }
+]
